@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    B+C 轮椅纪元专属开局：继承原版 Crashlanded 的选人、地图、叙事者和基础物资流程，
+    额外给一张初代轮椅与一包启动物资。按原版规则，开局的这些物资默认带禁止标记，
+    右键选择“允许”后即可使用。不是一开局就送终局神装。
+  -->
+  <ScenarioDef ParentName="Crashlanded">
+    <defName>WheelchairEra_GenesisStory</defName>
+    <label>轮椅纪元：第一推动力</label>
+    <description>还是经典的三人迫降：破船、荒星、几把枪和一堆够呛能活下去的物资。\n\n但这次，有人从报废货舱里顺出了一张用钢管焊成的【初代轮椅】。它很丑，推起来吱呀响，坐在上面的人也还没有成神——不过他已经比昨天快太多了。\n\n开局额外附带：初代轮椅 ×1，以及一包启动物资：原木 ×300、钢铁 ×300、零部件 ×20、包装生存食物 ×20、工业医药 ×10、白银 ×300。\n\n和原版迫降的物资一样，它们落地时默认带红叉（禁止）。右键点“允许”，或使用解除禁用工具，就能直接拿来建研究台、研究和手工。推荐优先解禁原木、钢铁和初代轮椅。\n\n进游戏后：打开角色“装备”页，把初代轮椅放进腰带栏；用解禁后的物资造一张研究台；打开「研究」→「轮椅纪元」专属标签页，先点【轮椅工学·起步】。上工轮椅、物资打印、创世光矛和通天轮椅都在后面等你。若启用了可选扩展「自働基建」，起步之后还会开放「轮椅基建」标签页，可研究自働工坊、光帆与飞轮、智库和轮轨。</description>
+    <scenario>
+      <summary>多带一张初代轮椅的迫降开局，用短科技树把普通人送上轮椅飞升路。</summary>
+      <parts>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>WheelchairEra_ChairMk0</thingDef>
+          <count>1</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>WoodLog</thingDef>
+          <count>300</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>Steel</thingDef>
+          <count>300</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>ComponentIndustrial</thingDef>
+          <count>20</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>MealSurvivalPack</thingDef>
+          <count>20</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>MedicineIndustrial</thingDef>
+          <count>10</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>Silver</thingDef>
+          <count>300</count>
+        </li>
+      </parts>
+    </scenario>
+  </ScenarioDef>
+
+</Defs>

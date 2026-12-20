@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    轮椅纪元 · 第一轮短科技树（B+C 垂直切片）
+    五个项目都归属独立标签页 WheelchairEra（见 ResearchTabs_WheelchairEra.xml），
+    不再挤进原版「主要」科技树最右端；坐标只在本页的小型分支图中使用。
+  -->
+
+  <ResearchProjectDef>
+    <defName>WheelchairEra_EngineeringI</defName>
+    <label>轮椅工学·起步</label>
+    <description>把废铁焊成一张会自己转的椅子。\n\n解锁：上工轮椅的打造配方；同时开启轮椅量产的后续研究。</description>
+    <baseCost>30</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>WheelchairEra</tab>
+    <researchViewX>1.00</researchViewX>
+    <researchViewY>2.00</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>WheelchairEra_PrintingI</defName>
+    <label>物质打印·基础</label>
+    <description>往椅背里塞一根木头，它能吐出一整垛木材或钢铁。\n\n解锁：木材与钢铁的轮椅补给打印配方。用 1 份木材换 75 份基础物资。</description>
+    <baseCost>30</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>WheelchairEra_EngineeringI</li>
+    </prerequisites>
+    <tab>WheelchairEra</tab>
+    <researchViewX>3.00</researchViewX>
+    <researchViewY>1.00</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>WheelchairEra_Armory</defName>
+    <label>轮椅武装·试作</label>
+    <description>轮椅给了你安全感，光矛给你说服力。\n\n解锁：轮椅·创世光矛的打造配方。</description>
+    <baseCost>45</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>WheelchairEra_EngineeringI</li>
+    </prerequisites>
+    <tab>WheelchairEra</tab>
+    <researchViewX>3.00</researchViewX>
+    <researchViewY>3.00</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>WheelchairEra_EngineeringII</defName>
+    <label>轮椅工学·量产</label>
+    <description>让每个人都能坐上一张不把人当人的椅子。\n\n解锁：通天轮椅的打造配方。</description>
+    <baseCost>80</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>WheelchairEra_EngineeringI</li>
+    </prerequisites>
+    <tab>WheelchairEra</tab>
+    <researchViewX>3.00</researchViewX>
+    <researchViewY>2.00</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>WheelchairEra_PrintingII</defName>
+    <label>物质打印·高级</label>
+    <description>木头进去，工业文明的沉淀出来。\n\n解锁：玻璃钢、高级零部件、工业医药、生存口粮和白银的轮椅补给打印配方。</description>
+    <baseCost>70</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>WheelchairEra_PrintingI</li>
+    </prerequisites>
+    <tab>WheelchairEra</tab>
+    <researchViewX>5.00</researchViewX>
+    <researchViewY>1.00</researchViewY>
+  </ResearchProjectDef>
+
+  <!--
+    2026-12-20：恢复 v1 天命轮椅后补上的真正终局节点。
+    接在核心 T2「轮椅工学·量产」之后，仍位于本包独立的「轮椅纪元」研究页。
+  -->
+  <ResearchProjectDef>
+    <defName>WheelchairEra_Ascension</defName>
+    <label>轮椅飞升·天命</label>
+    <description>把已经不讲道理的通天轮椅再往前推一步：不是让坐着的人更强，而是让轮椅本身开始无视世界的规则。\n\n解锁终局装备「天命轮椅」的打造配方。建议先有 T2 通天轮椅与稳定补给；这不是开局神装，而是把轮椅纪元这条个人飞升线真正走到底。</description>
+    <baseCost>120</baseCost>
+    <techLevel>Archotech</techLevel>
+    <prerequisites>
+      <li>WheelchairEra_EngineeringII</li>
+    </prerequisites>
+    <tab>WheelchairEra</tab>
+    <researchViewX>7.00</researchViewX>
+    <researchViewY>2.00</researchViewY>
+  </ResearchProjectDef>
+
+</Defs>

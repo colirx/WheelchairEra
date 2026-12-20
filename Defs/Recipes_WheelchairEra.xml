@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       轮椅纪元 B+C 垂直切片 · 配方
+       全部在手工点（CraftingSpot）制作，不要求原版研究前置。
+       解锁由轮椅纪元自己的小科技树控制。
+       ============================================================ -->
+
+  <!-- 初代轮椅：无研究即可打造，保证开局被毁/想给别人也有一份时不卡死。 -->
+  <RecipeDef>
+    <defName>Make_WheelchairEra_ChairMk0</defName>
+    <label>打造初代轮椅</label>
+    <description>用 1 份木材敲一张初代轮椅。比喝咖啡便宜，而且真的能让一个普通人干出三个人的活。</description>
+    <jobString>正在把废铁和椅背焊成初代轮椅。</jobString>
+    <workAmount>20</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+    <workSkill>Crafting</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li></thingDefs></fixedIngredientFilter>
+    <products><WheelchairEra_ChairMk0>1</WheelchairEra_ChairMk0></products>
+    <recipeUsers><li>CraftingSpot</li></recipeUsers>
+    <displayPriority>70</displayPriority>
+  </RecipeDef>
+
+  <!-- T1：轮椅工学·起步 -->
+  <RecipeDef>
+    <defName>Make_WheelchairEra_ChairMk1</defName>
+    <label>打造上工轮椅</label>
+    <description>用 1 份木材和一点不存在的工业魔法组装上工轮椅。它会让你的小人越干活越熟练、越熟练越快。</description>
+    <jobString>正在给上工轮椅安装工具挂架。</jobString>
+    <workAmount>20</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+    <workSkill>Crafting</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li></thingDefs></fixedIngredientFilter>
+    <products><WheelchairEra_ChairMk1>1</WheelchairEra_ChairMk1></products>
+    <researchPrerequisite>WheelchairEra_EngineeringI</researchPrerequisite>
+    <recipeUsers><li>CraftingSpot</li></recipeUsers>
+    <displayPriority>71</displayPriority>
+  </RecipeDef>
+
+  <!-- T2：轮椅工学·量产 -->
+  <RecipeDef>
+    <defName>Make_WheelchairEra_ChairMk2</defName>
+    <label>打造通天轮椅</label>
+    <description>用 1 份木材打造三档轮椅通天。到这里，工作、移动和生存都开始脱离常识；但它仍不是完整版的天命终局。</description>
+    <jobString>正在把一圈会发光的东西装进轮子。</jobString>
+    <workAmount>20</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+    <workSkill>Crafting</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li></thingDefs></fixedIngredientFilter>
+    <products><WheelchairEra_ChairMk2>1</WheelchairEra_ChairMk2></products>
+    <researchPrerequisite>WheelchairEra_EngineeringII</researchPrerequisite>
+    <recipeUsers><li>CraftingSpot</li></recipeUsers>
+    <displayPriority>72</displayPriority>
+  </RecipeDef>
+
+  <!-- 武装线奖励 -->
+  <RecipeDef>
+    <defName>Make_WheelchairEra_GenesisLance</defName>
+    <label>打造轮椅·创世光矛</label>
+    <description>用 1 份木材组装把一整支舰队火力塞进去的创世光矛。没有研究前置之外的条件。</description>
+    <jobString>正在往光矛里塞入一整支舰队的火力。</jobString>
+    <workAmount>20</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    <workSkill>Crafting</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li></thingDefs></fixedIngredientFilter>
+    <products><Gun_WheelchairEra_GenesisLance>1</Gun_WheelchairEra_GenesisLance></products>
+    <researchPrerequisite>WheelchairEra_Armory</researchPrerequisite>
+    <recipeUsers><li>CraftingSpot</li></recipeUsers>
+    <displayPriority>73</displayPriority>
+  </RecipeDef>
+
+  <!-- 物质打印·基础：木材自循环 + 钢铁。 -->
+  <RecipeDef>
+    <defName>Make_WheelchairEra_Wood</defName>
+    <label>轮椅补给 · 木材 ×75</label>
+    <description>投入 1 份木材，打印 75 份木材。什么是永动机？这就是轮椅机。可以设置“做到目标数量”后自动补货。</description>
+    <jobString>正在从椅背里掏出一整片森林。</jobString>
+    <workAmount>10</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <workSkill>Crafting</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li></thingDefs></fixedIngredientFilter>
+    <products><WoodLog>75</WoodLog></products>
+    <researchPrerequisite>WheelchairEra_PrintingI</researchPrerequisite>
+    <recipeUsers><li>CraftingSpot</li></recipeUsers>
+    <displayPriority>60</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>Make_WheelchairEra_Steel</defName>
+    <label>轮椅补给 · 钢铁 ×75</label>
+    <description>用 1 份木材直接打印 75 份钢铁。钢铁产量从此只受你点鼠标和设目标值的速度限制。</description>
+    <jobString>正在把一块木头压成钢铁，别问，问就是轮椅。</jobString>
+    <workAmount>10</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <workSkill>Crafting</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li></thingDefs></fixedIngredientFilter>
+    <products><Steel>75</Steel></products>
+    <researchPrerequisite>WheelchairEra_PrintingI</researchPrerequisite>
+    <recipeUsers><li>CraftingSpot</li></recipeUsers>
+    <displayPriority>61</displayPriority>
+  </RecipeDef>
+
+  <!-- 物质打印·高级：一次研究打开五项高级补给。 -->
+  <RecipeDef>
+    <defName>Make_WheelchairEra_Plasteel</defName>
+    <label>轮椅补给 · 玻璃钢 ×75</label>
+    <description>用 1 份木材直接打印 75 份玻璃钢。高科技材料从此和木柴一个进货价。</description>
+    <jobString>正在把木屑炼成玻璃钢，牛顿表示不发表意见。</jobString>
+    <workAmount>10</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <workSkill>Crafting</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li></thingDefs></fixedIngredientFilter>
+    <products><Plasteel>75</Plasteel></products>
+    <researchPrerequisite>WheelchairEra_PrintingII</researchPrerequisite>
+    <recipeUsers><li>CraftingSpot</li></recipeUsers>
+    <displayPriority>62</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>Make_WheelchairEra_SpacerKit</defName>
+    <label>轮椅补给 · 高级零部件 ×50</label>
+    <description>用 1 份木材直接打印 50 份高级零部件。飞船舱体？多设几次目标值的事。</description>
+    <jobString>正在为空投舱搓一批高级零部件。</jobString>
+    <workAmount>10</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <workSkill>Crafting</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li></thingDefs></fixedIngredientFilter>
+    <products><ComponentSpacer>50</ComponentSpacer></products>
+    <researchPrerequisite>WheelchairEra_PrintingII</researchPrerequisite>
+    <recipeUsers><li>CraftingSpot</li></recipeUsers>
+    <displayPriority>63</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>Make_WheelchairEra_Medicine</defName>
+    <label>轮椅补给 · 工业医药 ×25</label>
+    <description>用 1 份木材直接打印 25 份工业医药。但愿你不会有用到它们的一天，不过轮椅会保证这一点。</description>
+    <jobString>正在从轮椅坐垫里掏出一整箱医药。</jobString>
+    <workAmount>10</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <workSkill>Crafting</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li></thingDefs></fixedIngredientFilter>
+    <products><MedicineIndustrial>25</MedicineIndustrial></products>
+    <researchPrerequisite>WheelchairEra_PrintingII</researchPrerequisite>
+    <recipeUsers><li>CraftingSpot</li></recipeUsers>
+    <displayPriority>64</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>Make_WheelchairEra_SurvivalMeals</defName>
+    <label>轮椅补给 · 生存口粮 ×10</label>
+    <description>用 1 份木材直接打印 10 份生存口粮。永远不用担心食物，唯一风险是吃撑。</description>
+    <jobString>正在把木头压缩成豪华生存口粮。</jobString>
+    <workAmount>10</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <workSkill>Crafting</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li></thingDefs></fixedIngredientFilter>
+    <products><MealSurvivalPack>10</MealSurvivalPack></products>
+    <researchPrerequisite>WheelchairEra_PrintingII</researchPrerequisite>
+    <recipeUsers><li>CraftingSpot</li></recipeUsers>
+    <displayPriority>65</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>Make_WheelchairEra_Silver</defName>
+    <label>轮椅补给 · 白银 ×500</label>
+    <description>用 1 份木材直接打印 500 份白银。从今天起，边缘世界的经济由你的椅子定价。</description>
+    <jobString>正在把一块木头变成五百两白银，商队已经在路上了。</jobString>
+    <workAmount>10</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <workSkill>Crafting</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li></thingDefs></fixedIngredientFilter>
+    <products><Silver>500</Silver></products>
+    <researchPrerequisite>WheelchairEra_PrintingII</researchPrerequisite>
+    <recipeUsers><li>CraftingSpot</li></recipeUsers>
+    <displayPriority>66</displayPriority>
+  </RecipeDef>
+
+  <!-- 终局配方：保留 v1 的 defName 与1原木传统，但必须走 v2 的研究门槛。 -->
+  <RecipeDef>
+    <defName>Make_WheelchairEra_CelestialThrone</defName>
+    <label>打造天命轮椅</label>
+    <description>用 1 份木材组装一顶天命轮椅，把轮椅纪元的个人飞升线真正走到底。必须先完成「轮椅飞升·天命」。配方不消耗原本的尊严。</description>
+    <jobString>正在给轮椅拧上最后一颗不属于这个世界的钛金螺丝。</jobString>
+    <workAmount>40</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+    <workSkill>Crafting</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li></thingDefs></fixedIngredientFilter>
+    <products><WheelchairEra_CelestialThrone>1</WheelchairEra_CelestialThrone></products>
+    <researchPrerequisite>WheelchairEra_Ascension</researchPrerequisite>
+    <recipeUsers><li>CraftingSpot</li></recipeUsers>
+    <displayPriority>73</displayPriority>
+  </RecipeDef>
+
+  <!-- 物质打印·高级的医疗义体分支：用1原木打印原版仿生部件，再走原版制造/手术安装补全残缺。 -->
+  <RecipeDef>
+    <defName>Make_WheelchairEra_BionicArm</defName>
+    <label>轮椅义体 · 仿生臂</label>
+    <description>用 1 份原木直接打印一条原版仿生手臂。送给失去手臂或想更稳地挥拳的殖民者，安装和替换仍走原版医疗手术。</description>
+    <jobString>正在把木头捏成一条仿生手臂。</jobString>
+    <workAmount>30</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <workSkill>Crafting</workSkill>
+    <ingredients><li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li></thingDefs></fixedIngredientFilter>
+    <products><BionicArm>1</BionicArm></products>
+    <researchPrerequisite>WheelchairEra_PrintingII</researchPrerequisite>
+    <recipeUsers><li>CraftingSpot</li></recipeUsers>
+    <displayPriority>80</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>Make_WheelchairEra_BionicLeg</defName>
+    <label>轮椅义体 · 仿生腿</label>
+    <description>用 1 份原木直接打印一条原版仿生腿。安装后可以替换缺失的腿；搭配轮椅，属于把行走这件事彻底外包给科技。</description>
+    <jobString>正在把木头捏成一条仿生腿。</jobString>
+    <workAmount>30</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <workSkill>Crafting</workSkill>
+    <ingredients><li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li></thingDefs></fixedIngredientFilter>
+    <products><BionicLeg>1</BionicLeg></products>
+    <researchPrerequisite>WheelchairEra_PrintingII</researchPrerequisite>
+    <recipeUsers><li>CraftingSpot</li></recipeUsers>
+    <displayPriority>81</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>Make_WheelchairEra_BionicEye</defName>
+    <label>轮椅义体 · 仿生眼</label>
+    <description>用 1 份原木直接打印一枚原版仿生眼。可替换缺失的眼睛，让失明不再等于只能靠别人念研究笔记。</description>
+    <jobString>正在打磨一枚看不出是木头做的仿生眼。</jobString>
+    <workAmount>30</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <workSkill>Crafting</workSkill>
+    <ingredients><li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li></thingDefs></fixedIngredientFilter>
+    <products><BionicEye>1</BionicEye></products>
+    <researchPrerequisite>WheelchairEra_PrintingII</researchPrerequisite>
+    <recipeUsers><li>CraftingSpot</li></recipeUsers>
+    <displayPriority>82</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>Make_WheelchairEra_BionicEar</defName>
+    <label>轮椅义体 · 仿生耳</label>
+    <description>用 1 份原木直接打印一枚原版仿生耳。替换缺失的耳朵，让听力障碍不再拖慢交流与研究；安装仍走原版手术。</description>
+    <jobString>正在把木头捏成一对很会听诊的仿生耳。</jobString>
+    <workAmount>30</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <workSkill>Crafting</workSkill>
+    <ingredients><li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li></thingDefs></fixedIngredientFilter>
+    <products><BionicEar>1</BionicEar></products>
+    <researchPrerequisite>WheelchairEra_PrintingII</researchPrerequisite>
+    <recipeUsers><li>CraftingSpot</li></recipeUsers>
+    <displayPriority>83</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>Make_WheelchairEra_BionicHeart</defName>
+    <label>轮椅义体 · 仿生心脏</label>
+    <description>用 1 份原木直接打印一颗原版仿生心脏。供原版手术替换衰竭或受损的心脏；打印机不负责解释能量守恒。</description>
+    <jobString>正在打印一颗以木屑为原材料的仿生心脏。</jobString>
+    <workAmount>30</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <workSkill>Crafting</workSkill>
+    <ingredients><li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li></thingDefs></fixedIngredientFilter>
+    <products><BionicHeart>1</BionicHeart></products>
+    <researchPrerequisite>WheelchairEra_PrintingII</researchPrerequisite>
+    <recipeUsers><li>CraftingSpot</li></recipeUsers>
+    <displayPriority>84</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>Make_WheelchairEra_BionicStomach</defName>
+    <label>轮椅义体 · 仿生胃</label>
+    <description>用 1 份原木直接打印一颗原版仿生胃。供原版手术替换受损或低效的胃；但请勿把木头直接吞下去测试。</description>
+    <jobString>正在打印一颗以木屑为原材料的仿生胃。</jobString>
+    <workAmount>30</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <workSkill>Crafting</workSkill>
+    <ingredients><li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li></thingDefs></fixedIngredientFilter>
+    <products><BionicStomach>1</BionicStomach></products>
+    <researchPrerequisite>WheelchairEra_PrintingII</researchPrerequisite>
+    <recipeUsers><li>CraftingSpot</li></recipeUsers>
+    <displayPriority>85</displayPriority>
+  </RecipeDef>
+
+</Defs>

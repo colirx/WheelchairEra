@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>轮椅纪元：自働基建</name>
+  <author>机主专属 · DeepSeek Harness 制作</author>
+  <packageId>local.wheelchairelders.infrastructure</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modVersion>2.0.0-rc2</modVersion>
+  <description>轮椅纪元 2.0.0-rc2 · 独立基建扩展「自働基建」。需要同时启用核心「轮椅纪元：第一推动力」；加载顺序自动排在核心之后，也可单独停用本扩展。
+
+【轮椅基建·科技分支】核心完成「轮椅工学·起步」后，在专属「轮椅基建」标签页继续研究：
+- 自働工学·车间 → 可建造「轮椅自働工坊」：袖珍自动补给车间，可直接使用核心全部轮椅/光矛/物资打印配方，支持原版清单的做到目标数量。
+- 轮转能源·第一圈 → 「轮椅光帆发电站」+「轮椅飞轮储能阵列」：为高级设施提供清洁电力与大容量储能。
+- 研究基建·战略室 → 「轮椅智库」：工作速度与研究速度更高的专属研究台。
+- 轮轨基建·快车道 → 「轮轨高速地面」：便宜、易铺、提升移动与清洁速度的基地道路。
+
+四座新建筑都有本扩展专属的金色/青蓝工业风原创透明贴图：轮厂八边基座、八瓣光帆、立式飞轮与金边电池、带轮智库控制台；不再借用原版建筑外观，也不打包任何原版图片。扩展在模组列表里有自己的原创八边轮厂图标。
+
+纯 XML、无自定义程序集、无额外硬依赖。Combat Extended 16.7.4.0 已在隔离环境验证光矛可装备、远程击杀与近战击倒；尚未验证更细的护甲/被击结算、弹药经济或长期平衡，且该 CE 版本自身只声明支持1.6，不保证全面CE适配。</description>
+  <loadAfter>
+    <li>local.wheelchairelders.destiny</li>
+  </loadAfter>
+</ModMetaData>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="ApparelBase">
+    <defName>WheelchairEra_CelestialThrone</defName>
+    <label>天命轮椅</label>
+    <description>一顶本不该存在的轮椅。钛金色的轮毂里刻着一行字：“你负责喘气，剩下的交给轮椅。”\n\n佩戴在腰带栏后：移动速度、全局工作速度、学习、研究、采矿、建造、烹饪、种植、医疗、格斗闪避、射击精度、瞄准速度、射击冷却、负重、自愈、免疫与休息效率全部获得离谱加成；受到的伤害大幅降低，护甲极高。\n\n这是轮椅纪元的终局奖励：先完成「轮椅工学·量产」，再研究核心专属分支的「轮椅飞升·天命」，然后在手工加工点或轮椅自働工坊用 1 份木材打造。不是开局神装。</description>
+    <graphicData>
+      <texPath>Things/Item/Special/WheelchairEra_CelestialThrone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Archotech</techLevel>
+    <statBases>
+      <MaxHitPoints>9999</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>0.1</Mass>
+      <MarketValue>1</MarketValue>
+      <EquipDelay>0.1</EquipDelay>
+      <Beauty>50</Beauty>
+      <ArmorRating_Sharp>20</ArmorRating_Sharp>
+      <ArmorRating_Blunt>20</ArmorRating_Blunt>
+      <ArmorRating_Heat>20</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>8</MoveSpeed>
+      <WorkSpeedGlobal>20</WorkSpeedGlobal>
+      <GlobalLearningFactor>10</GlobalLearningFactor>
+      <ResearchSpeed>20</ResearchSpeed>
+      <ConstructionSpeed>20</ConstructionSpeed>
+      <MiningSpeed>20</MiningSpeed>
+      <PlantWorkSpeed>20</PlantWorkSpeed>
+      <CookSpeed>20</CookSpeed>
+      <MedicalTendSpeed>20</MedicalTendSpeed>
+      <MedicalOperationSpeed>20</MedicalOperationSpeed>
+      <CarryingCapacity>1000</CarryingCapacity>
+      <ShootingAccuracyPawn>100</ShootingAccuracyPawn>
+      <AimingDelayFactor>-0.9</AimingDelayFactor>
+      <RangedCooldownFactor>-0.9</RangedCooldownFactor>
+      <MeleeHitChance>100</MeleeHitChance>
+      <MeleeDodgeChance>80</MeleeDodgeChance>
+      <MeleeDamageFactor>5</MeleeDamageFactor>
+      <IncomingDamageFactor>-0.9</IncomingDamageFactor>
+      <InjuryHealingFactor>20</InjuryHealingFactor>
+      <ImmunityGainSpeed>20</ImmunityGainSpeed>
+      <RestRateMultiplier>10</RestRateMultiplier>
+      <EatingSpeed>10</EatingSpeed>
+      <SocialImpact>50</SocialImpact>
+      <NegotiationAbility>10</NegotiationAbility>
+      <TradePriceImprovement>0.5</TradePriceImprovement>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <smeltable>false</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+    <tradeNeverStack>true</tradeNeverStack>
+    <tradeability>Sellable</tradeability>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ShieldBelt/ShieldBelt</wornGraphicPath>
+      <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+    </apparel>
+  </ThingDef>
+</Defs>

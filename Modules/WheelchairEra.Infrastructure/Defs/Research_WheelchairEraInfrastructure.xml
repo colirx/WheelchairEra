@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 独立基建分支：专门的标签页，不与核心装备树或原版主要科技抢位置。 -->
+  <ResearchTabDef>
+    <defName>WheelchairEraInfrastructure</defName>
+    <label>轮椅基建</label>
+    <generalTitle>轮椅纪元 · 自働基建</generalTitle>
+    <generalDescription>让轮椅不只穿在人身上，而是接管车间的轮子、电线、研究台和地板。完成核心「轮椅工学·起步」后，先研发「自働工学·车间」，再向右选择能源、研究或轮轨方向。</generalDescription>
+  </ResearchTabDef>
+
+  <ResearchProjectDef>
+    <defName>WheelchairEra_InfrastructureWorkshop</defName>
+    <label>自働工学·车间</label>
+    <description>让工具挂架自己排队干活。\n\n解锁：轮椅自働工坊。核心的轮椅、光矛和全部物质打印配方都可以在这里设清单；3×3 工坊自带较高工作速度。前置：轮椅工学·起步。</description>
+    <baseCost>40</baseCost><techLevel>Spacer</techLevel>
+    <prerequisites><li>WheelchairEra_EngineeringI</li></prerequisites>
+    <tab>WheelchairEraInfrastructure</tab>
+    <researchViewX>1.00</researchViewX><researchViewY>2.00</researchViewY>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>WheelchairEra_InfrastructurePower</defName>
+    <label>轮转能源·第一圈</label>
+    <description>给轮子接上一片会追光的帆，再配一只很大很大的飞轮。\n\n解锁：轮椅光帆发电站、轮椅飞轮储能阵列。</description>
+    <baseCost>50</baseCost><techLevel>Spacer</techLevel>
+    <prerequisites><li>WheelchairEra_InfrastructureWorkshop</li></prerequisites>
+    <tab>WheelchairEraInfrastructure</tab>
+    <researchViewX>3.00</researchViewX><researchViewY>1.00</researchViewY>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>WheelchairEra_InfrastructureThinkTank</defName>
+    <label>研究基建·战略室</label>
+    <description>把闲谈升级成战略推演，让每个研究都坐上快车道。\n\n解锁：轮椅智库。专属研究台，工作速度与研究速度显著高于原版高科技研究台。</description>
+    <baseCost>55</baseCost><techLevel>Spacer</techLevel>
+    <prerequisites><li>WheelchairEra_InfrastructureWorkshop</li></prerequisites>
+    <tab>WheelchairEraInfrastructure</tab>
+    <researchViewX>3.00</researchViewX><researchViewY>2.00</researchViewY>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>WheelchairEra_InfrastructureWheelRoad</defName>
+    <label>轮轨基建·快车道</label>
+    <description>把基地的每一寸地板都变成轮椅的主场。\n\n解锁：轮轨高速地面。只需1钢铁，铺得快、走得快、也更好打扫。</description>
+    <baseCost>40</baseCost><techLevel>Industrial</techLevel>
+    <prerequisites><li>WheelchairEra_InfrastructureWorkshop</li></prerequisites>
+    <tab>WheelchairEraInfrastructure</tab>
+    <researchViewX>3.00</researchViewX><researchViewY>3.00</researchViewY>
+  </ResearchProjectDef>
+</Defs>

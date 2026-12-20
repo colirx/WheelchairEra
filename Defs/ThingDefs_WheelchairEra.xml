@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       轮椅纪元 B+C 垂直切片 · 三档轮椅
+       只使用 RimWorld 核心内容，不依赖用户模组列表里的任何模组。
+       数值是首轮试玩起点；先让每一档明显不同，再按实际体验调。
+       ============================================================ -->
+
+  <!-- T0：开局就有的初代轮椅。明显舒服，但不是无敌。 -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>WheelchairEra_ChairMk0</defName>
+    <label>初代轮椅</label>
+    <description>用废钢管和半截椅背焊出来的第一代产品，推起来吱呀响，但确实省腿。\n\n【轮椅纪元 · 一档】\n移动速度 +2（原版人类基础 4.6 → 6.6，约 1.4 倍）；全局工作速度 ×3；技能学习速度 ×5；研究速度 +2（基础 ×3）并更快练出技能；负重 +150；受伤约减少 5%；自愈与免疫更快，困意和饥饿来得更慢。\n\n获得方式：专属开局自带；也可在手工点用 1 份木材打造。后续可研究“轮椅工学”升级。</description>
+    <graphicData>
+      <texPath>Things/Item/Special/WheelchairEra_ChairMk0</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <MaxHitPoints>1000</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>0.5</Mass>
+      <MarketValue>1</MarketValue>
+      <EquipDelay>0.1</EquipDelay>
+      <Beauty>10</Beauty>
+      <ArmorRating_Sharp>0.2</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.1</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.1</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>2.0</MoveSpeed>
+      <WorkSpeedGlobal>2.0</WorkSpeedGlobal>
+      <GlobalLearningFactor>4.0</GlobalLearningFactor>
+      <ResearchSpeed>2.0</ResearchSpeed>
+      <CarryingCapacity>150</CarryingCapacity>
+      <InjuryHealingFactor>2.0</InjuryHealingFactor>
+      <ImmunityGainSpeed>1.5</ImmunityGainSpeed>
+      <RestFallRateFactor>-0.25</RestFallRateFactor>
+      <EatingSpeed>0.5</EatingSpeed>
+      <IncomingDamageFactor>-0.05</IncomingDamageFactor>
+      <ShootingAccuracyPawn>0.05</ShootingAccuracyPawn>
+      <AimingDelayFactor>-0.1</AimingDelayFactor>
+      <MeleeHitChance>0.05</MeleeHitChance>
+      <MeleeDodgeChance>0.1</MeleeDodgeChance>
+      <MeleeDamageFactor>0.2</MeleeDamageFactor>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <smeltable>false</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+    <tradeNeverStack>true</tradeNeverStack>
+    <tradeability>Sellable</tradeability>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ShieldBelt/ShieldBelt</wornGraphicPath>
+      <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+    </apparel>
+  </ThingDef>
+
+  <!-- T1：第一个研究节点的奖励，让“上工”成为肉眼可见的质变。 -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>WheelchairEra_ChairMk1</defName>
+    <label>上工轮椅</label>
+    <description>加装了配重轮、工具挂架和一只不知道从哪拆来的电机。它不会替你休息，但上班这件事从此变得很快。\n\n【轮椅纪元 · 二档】\n移动速度 +4（原版人类基础 4.6 → 8.6，约 1.9 倍）；全局工作速度 ×7；技能学习速度 ×12；研究速度 +4（基础 ×5）；负重 +500；受到伤害约减少 45%；自愈、免疫、困意和饥饿进一步改善；射击与近战都获得明显加成。\n\n获得方式：完成“轮椅工学·起步”后在手工点用 1 份木材打造。</description>
+    <graphicData>
+      <texPath>Things/Item/Special/WheelchairEra_ChairMk1</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Spacer</techLevel>
+    <statBases>
+      <MaxHitPoints>5000</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>0.2</Mass>
+      <MarketValue>1</MarketValue>
+      <EquipDelay>0.1</EquipDelay>
+      <Beauty>25</Beauty>
+      <ArmorRating_Sharp>0.6</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.4</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.4</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>4.0</MoveSpeed>
+      <WorkSpeedGlobal>6.0</WorkSpeedGlobal>
+      <GlobalLearningFactor>11.0</GlobalLearningFactor>
+      <ResearchSpeed>4.0</ResearchSpeed>
+      <CarryingCapacity>500</CarryingCapacity>
+      <InjuryHealingFactor>8.0</InjuryHealingFactor>
+      <ImmunityGainSpeed>5.0</ImmunityGainSpeed>
+      <RestFallRateFactor>-0.5</RestFallRateFactor>
+      <EatingSpeed>2.0</EatingSpeed>
+      <IncomingDamageFactor>-0.45</IncomingDamageFactor>
+      <ShootingAccuracyPawn>0.15</ShootingAccuracyPawn>
+      <AimingDelayFactor>-0.4</AimingDelayFactor>
+      <RangedCooldownFactor>-0.4</RangedCooldownFactor>
+      <MeleeHitChance>0.2</MeleeHitChance>
+      <MeleeDodgeChance>0.3</MeleeDodgeChance>
+      <MeleeDamageFactor>1.0</MeleeDamageFactor>
+      <PainShockThreshold>0.1</PainShockThreshold>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <smeltable>false</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+    <tradeNeverStack>true</tradeNeverStack>
+    <tradeability>Sellable</tradeability>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ShieldBelt/ShieldBelt</wornGraphicPath>
+      <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+    </apparel>
+  </ThingDef>
+
+  <!-- T2：切片终点。很强，但把 v1 真正的终局属性留给后续“天命轮椅”。 -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>WheelchairEra_ChairMk2</defName>
+    <label>通天轮椅</label>
+    <description>轮圈里流动着不该出现在这颗星球上的光。到了这一步，工作、研究、移动和恢复都已经不太像“劳动”了。\n\n【轮椅纪元 · 三档】\n移动速度 +5.5（原版人类基础 4.6 → 10.1，约 2.2 倍）；全局工作速度 ×13；技能学习速度 ×21；研究速度 +8（基础 ×9）；负重 +2000；只承受约 30% 伤害；自愈、免疫和生存消耗极大改善；射击、连发冷却和近战能力全面起飞，轻微疼痛也很难让你倒下。\n\n获得方式：完成“轮椅工学·量产”后在手工点打造。这是本轮试玩的终点，不是完整版的终点。</description>
+    <graphicData>
+      <texPath>Things/Item/Special/WheelchairEra_ChairMk2</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Archotech</techLevel>
+    <statBases>
+      <MaxHitPoints>9999</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>0.1</Mass>
+      <MarketValue>1</MarketValue>
+      <EquipDelay>0.1</EquipDelay>
+      <Beauty>50</Beauty>
+      <ArmorRating_Sharp>1.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.2</ArmorRating_Blunt>
+      <ArmorRating_Heat>1.0</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>5.5</MoveSpeed>
+      <WorkSpeedGlobal>12.0</WorkSpeedGlobal>
+      <GlobalLearningFactor>20.0</GlobalLearningFactor>
+      <ResearchSpeed>8.0</ResearchSpeed>
+      <CarryingCapacity>2000</CarryingCapacity>
+      <InjuryHealingFactor>20.0</InjuryHealingFactor>
+      <ImmunityGainSpeed>20.0</ImmunityGainSpeed>
+      <RestFallRateFactor>-0.7</RestFallRateFactor>
+      <EatingSpeed>5.0</EatingSpeed>
+      <IncomingDamageFactor>-0.7</IncomingDamageFactor>
+      <ShootingAccuracyPawn>0.35</ShootingAccuracyPawn>
+      <AimingDelayFactor>-0.7</AimingDelayFactor>
+      <RangedCooldownFactor>-0.7</RangedCooldownFactor>
+      <MeleeHitChance>0.5</MeleeHitChance>
+      <MeleeDodgeChance>0.65</MeleeDodgeChance>
+      <MeleeDamageFactor>3.0</MeleeDamageFactor>
+      <PainShockThreshold>0.18</PainShockThreshold>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <smeltable>false</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+    <tradeNeverStack>true</tradeNeverStack>
+    <tradeability>Sellable</tradeability>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ShieldBelt/ShieldBelt</wornGraphicPath>
+      <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+    </apparel>
+  </ThingDef>
+
+  <!-- 武装线奖励：保留 v1 的终局武器，让玩家有明确的战斗奔头。 -->
+  <ThingDef ParentName="BaseGun">
+    <defName>Gun_WheelchairEra_GenesisLance</defName>
+    <label>轮椅·创世光矛</label>
+    <description>把一整支舰队的火力塞进了一根发光长矛里。\n\n射程 95 格、全距离满命中、13 连发，每发 120 伤害且穿甲 10。你本来只想坐着把活干完，但这东西实在很难不拿出来试试。作为长矛当然也能抡人。\n\n获得方式：完成“轮椅武装·试作”研究后，在手工点用 1 份木材打造。</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/WheelchairEra_GenesisLance</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Archotech</techLevel>
+    <statBases>
+      <WorkToMake>1</WorkToMake>
+      <Mass>1</Mass>
+      <MarketValue>1</MarketValue>
+      <MaxHitPoints>9999</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <AccuracyTouch>1.0</AccuracyTouch>
+      <AccuracyShort>1.0</AccuracyShort>
+      <AccuracyMedium>1.0</AccuracyMedium>
+      <AccuracyLong>1.0</AccuracyLong>
+      <RangedWeapon_Cooldown>0.2</RangedWeapon_Cooldown>
+    </statBases>
+    <soundInteract>Interact_ChargeLance</soundInteract>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Projectile_WheelchairEra_GenesisBolt</defaultProjectile>
+        <warmupTime>0.05</warmupTime>
+        <range>95</range>
+        <ticksBetweenBurstShots>2</ticksBetweenBurstShots>
+        <burstShotCount>13</burstShotCount>
+        <soundCast>ChargeLance_Fire</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>8</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>轮椅神矛重击</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>120</power>
+        <cooldownTime>0.5</cooldownTime>
+      </li>
+    </tools>
+    <tradeTags>
+      <li>WeaponRanged</li>
+    </tradeTags>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>Projectile_WheelchairEra_GenesisBolt</defName>
+    <label>创世光弹</label>
+    <graphicData>
+      <texPath>Things/Projectile/Charge_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>120</damageAmountBase>
+      <armorPenetrationBase>10</armorPenetrationBase>
+      <stoppingPower>15</stoppingPower>
+      <speed>120</speed>
+    </projectile>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 核心拥有全部配方；基建模块只给自働工坊追加 recipeUsers，不复制/不修改数值。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[starts-with(defName,"Make_WheelchairEra_")]/recipeUsers</xpath>
+    <value><li>WheelchairEra_Building_AutoWorkshop</li></value>
+  </Operation>
+  <!--
+    关键：recipeUsers 只让配方出现在账单菜单里；殖民者真正接单还要让
+    原版 DoBillsUseCraftingSpot 工作分配器知道这个新工作台。
+    不追加这里，工坊会显示清单却永远没人搬运制作（实测过）。
+  -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/WorkGiverDef[defName="DoBillsUseCraftingSpot"]/fixedBillGiverDefs</xpath>
+    <value><li>WheelchairEra_Building_AutoWorkshop</li></value>
+  </Operation>
+</Patch>

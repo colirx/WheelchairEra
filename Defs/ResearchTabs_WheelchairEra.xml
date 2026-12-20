@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    轮椅纪元专属研究标签页。
+    ResearchProjectDef 里通过 <tab>WheelchairEra</tab> 把本分支的五个项目归到这里；
+    原版项目没有写 <tab> 的继续归 Main，不受影响。
+  -->
+  <ResearchTabDef>
+    <defName>WheelchairEra</defName>
+    <label>轮椅纪元</label>
+    <generalTitle>轮椅纪元 · 科技阶梯</generalTitle>
+    <generalDescription>从一张钢管焊的破椅子开始，把普通人的工作、学习与生存效率一步步推上不讲道理的高度。先完成「轮椅工学·起步」，再选择物质打印、量产或武装方向。同一时间只能研究一个项目。</generalDescription>
+  </ResearchTabDef>
+
+</Defs>

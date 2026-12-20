@@ -1,0 +1,5 @@
+# 发行文本在任意平台检出/归档时都保持 LF，避免 Windows core.autocrlf
+# 让 zip 内 XML/说明字节随检出平台变化。二进制资源不做换行转换。
+* text=auto eol=lf
+*.png binary
+*.zip binary
