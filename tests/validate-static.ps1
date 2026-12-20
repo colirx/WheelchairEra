@@ -281,6 +281,12 @@ foreach ($art in @('Things\Building\WheelchairEra\HoloThinktank.png','Terrain\Wh
 $rc3NotesText = Get-Content -LiteralPath (Join-Path $RepoRoot 'docs\RELEASE_NOTES_2.0.0-rc3.md') -Raw -Encoding UTF8
 if ($rc3NotesText -match '无公开远程|未建 GitHub 远程|机主私人使用范围') { Fail 'rc3发布说明残留旧本地无远程/私人素材口径' }
 if ($rc3NotesText -notmatch 'github\.com/colirx/WheelchairEra') { Fail 'rc3发布说明缺少公开源码仓库入口' }
+# 旧快照不得再标成“当前”或声称无公开GitHub；rc3私包README也不得残留未发布旧口径。
+$readmeReleaseText = Get-Content -LiteralPath (Join-Path $RepoRoot 'README.md') -Raw -Encoding UTF8
+$publicChangelogText = Get-Content -LiteralPath (Join-Path $RepoRoot 'CHANGELOG.md') -Raw -Encoding UTF8
+if ($publicChangelogText -match '(?m)^## 2\.0\.0-rc2[^\n]*当前') { Fail 'CHANGELOG仍把rc2旧快照标为当前候选' }
+if ($publicChangelogText -notmatch '(?m)^## 2\.0\.0-rc3[^\n]*') { Fail 'CHANGELOG缺少rc3当前段标题' }
+if ($readmeReleaseText -match '没有创建 GitHub 远程|没有公开推送') { Fail 'README仍声称没有公开GitHub远程/推送，与已公开仓库矛盾' }
 # 已发布的玩家说明/更新日志不得把rc3已完成内容继续写成待办；游戏内扩展About须列满八座新建筑和最后两项。
 $publicChangelogText = Get-Content -LiteralPath (Join-Path $RepoRoot 'CHANGELOG.md') -Raw -Encoding UTF8
 if ($publicChangelogText -match '后续全息共思阵列与磁浮轮轨仍待实现') { Fail 'CHANGELOG残留rc3已实现内容的旧待办口径' }
