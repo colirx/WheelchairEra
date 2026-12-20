@@ -368,9 +368,194 @@ foreach ($side in @(0, 1)) {
 }
 Save-Canvas $c 'ThinkTank.png'
 
+# ============================================================================
+# 5) 轮椅恒光轮核 (384×384, 3×3): 不沉落日轮盘 + 金环 + 辐射光齿
+# ============================================================================
+$c = New-Canvas 384 384
+$g = $c.Graphics
+$shadow = [System.Drawing.SolidBrush]::new((Color '#02050A' 135))
+$g.FillEllipse($shadow, 38, 287, 308, 58)
+$shadow.Dispose()
+$oct = [System.Drawing.PointF[]]@()
+for ($i = 0; $i -lt 8; $i++) { $oct += Atom 192 184 160 (22.5 + 45 * $i) }
+$g.FillPolygon((Gradient ([System.Drawing.RectangleF]::new(44, 36, 296, 300)) '#3D7890' '#081522' 55), $oct)
+$rim = Pen (Color '#E2B85B') 10
+$g.DrawPolygon($rim, [System.Drawing.PointF[]]$oct); $rim.Dispose()
+Ring 45 37 294 294 '#FFE6A0' 3 210
+Ring 63 55 258 258 '#21B7CF' 7
+Ring 78 70 228 228 '#E9BC5C' 5
+for ($i = 0; $i -lt 16; $i++) {
+    $a = Atom 192 184 104 ($i * 22.5)
+    $b = Atom 192 184 142 ($i * 22.5)
+    Glow-Line $a $b '#53E7F3' 3.2
+    Dot $b.X $b.Y 6 '#FFE8A4' '#9E6A22' 2
+}
+$sun = Gradient ([System.Drawing.RectangleF]::new(106, 98, 172, 172)) '#FFF9CB' '#F0A63E' 50
+$g.FillEllipse($sun, 106, 98, 172, 172); $sun.Dispose()
+Ring 113 105 158 158 '#FFF6D4' 5
+for ($i = 0; $i -lt 12; $i++) {
+    $a = Atom 192 184 22 ($i * 30)
+    $b = Atom 192 184 65 ($i * 30)
+    $spoke = Pen (Color '#9B5C20' 5)
+    $g.DrawLine($spoke, $a, $b); $spoke.Dispose()
+}
+Dot 192 184 32 '#12384B' '#FFF0B3' 4
+Dot 192 184 18 '#8BF2FA' '#FFFBE2' 3
+foreach ($bolt in @(@(67,70),@(317,70),@(67,298),@(317,298),@(192,34),@(192,334))) { Dot $bolt[0] $bolt[1] 6 '#BFD7E1' '#E5C36D' 2 }
+Save-Canvas $c 'HeliosCore.png'
+
+# ============================================================================
+# 6) 轮椅超导飞轮储能矩阵 (256×384, 2×3): 立式双舱 + 超导金轮 + 双层冷光电池柱
+# ============================================================================
+$c = New-Canvas 256 384
+$g = $c.Graphics
+$shadow = [System.Drawing.SolidBrush]::new((Color '#02050A' 135))
+$g.FillEllipse($shadow, 20, 329, 220, 42); $shadow.Dispose()
+$body = RoundPath 28 20 204 324 26
+$g.FillPath((Gradient ([System.Drawing.RectangleF]::new(28, 20, 204, 324)) '#326987' '#071321' 78), $body)
+$edge = Pen (Color '#E7BD5C') 8
+$g.DrawPath($edge, $body); $edge.Dispose()
+$inner = RoundPath 43 34 174 294 19
+$g.FillPath((Gradient ([System.Drawing.RectangleF]::new(43, 34, 174, 294)) '#16364C' '#050B14' 90), $inner)
+$bevel = Pen (Color '#57DDEA' 220) 3
+$g.DrawPath($bevel, $inner); $bevel.Dispose()
+Ring 64 61 132 132 '#E3B657' 9
+Ring 73 70 114 114 '#65F3FC' 5
+for ($i = 0; $i -lt 12; $i++) {
+    $a = Atom 130 127 26 ($i * 30 + 15)
+    $b = Atom 130 127 56 ($i * 30 + 15)
+    Glow-Line $a $b '#B6FAFF' 3
+}
+Dot 130 127 40 '#0C2C41' '#FFE7A1' 5
+Dot 130 127 18 '#FFE9A0' '#FFFFFF' 3
+foreach ($x in @(66, 100, 134, 168)) {
+    $cell = RoundPath $x 211 24 92 7
+    $g.FillPath((Gradient ([System.Drawing.RectangleF]::new($x, 211, 24, 92)) '#A5FAFF' '#087C9B' 90), $cell)
+    $g.DrawPath((Pen (Color '#E6C268' 255) 3), $cell)
+}
+Dot 64 68 6 '#D9EFF6' '#E7BD5C' 2
+Dot 196 68 6 '#D9EFF6' '#E7BD5C' 2
+for ($x = 60; $x -le 185; $x += 31) { Dot $x 320 3 '#FFF0B0' }
+Save-Canvas $c 'SuperFlywheel.png'
+
+# ============================================================================
+# 7) 轮椅自働总装中心 (384×384, 3×3): 双臂总线 + 中央待装轮椅轮盘 + 冷光传送轨
+# ============================================================================
+$c = New-Canvas 384 384
+$g = $c.Graphics
+$shadow = [System.Drawing.SolidBrush]::new((Color '#02050A' 135))
+$g.FillEllipse($shadow, 29, 294, 326, 56); $shadow.Dispose()
+$bay = RoundPath 22 38 340 298 34
+$g.FillPath((Gradient ([System.Drawing.RectangleF]::new(22, 38, 340, 298)) '#376D89' '#07131F' 72), $bay)
+$edge = Pen (Color '#E4B95B') 9
+$g.DrawPath($edge, $bay); $edge.Dispose()
+$in = RoundPath 42 57 300 253 22
+$g.FillPath((Gradient ([System.Drawing.RectangleF]::new(42, 57, 300, 253)) '#163951' '#050B15' 82), $in)
+$bevel = Pen (Color '#52DCE8') 3
+$g.DrawPath($bevel, $in); $bevel.Dispose()
+for ($i = 0; $i -lt 12; $i++) {
+    $x = 55 + $i * 24
+    $dot = Dot $x 77 4 '#A8EEF3' '#E7BD5C' 1.5
+}
+$rail = RoundPath 60 271 264 21 8
+$g.FillPath((Gradient ([System.Drawing.RectangleF]::new(60,271,264,21)) '#45D5E8' '#0A6079' 0), $rail)
+foreach ($x in @(76,116,156,196,236,276,304)) { Dot $x 281 3 '#EAFDFF' }
+Ring 101 103 182 182 '#D9A747' 12
+Ring 113 115 158 158 '#64F0F6' 4
+Dot 192 194 77 '#0E2D42' '#F9DE91' 3
+for ($i = 0; $i -lt 12; $i++) {
+    $a = Atom 192 194 22 ($i * 30)
+    $b = Atom 192 194 64 ($i * 30)
+    Glow-Line $a $b '#47CDE1' 3
+}
+Dot 192 194 25 '#FBE8A6' '#8F6526' 3
+Dot 192 194 10 '#A1FAFF' '#FFFFFF' 2
+# 左右机械臂：肩部在开口上角，肘部向内，夹爪朝中央轮盘
+foreach ($side in @(-1, 1)) {
+    $sx = 192 + $side * 137; $ex = 192 + $side * 107; $tx = 192 + $side * 87
+    $arm = Pen (Color '#A5C5D1') 13
+    $g.DrawLine($arm, [System.Drawing.PointF]::new($sx, 122), [System.Drawing.PointF]::new($ex, 154))
+    $g.DrawLine($arm, [System.Drawing.PointF]::new($ex, 154), [System.Drawing.PointF]::new($tx, 190))
+    $arm.Dispose()
+    Dot $sx 122 15 '#23475D' '#E8BD5B' 4
+    Dot $ex 154 11 '#D8A94B' '#FFF1BC' 2
+    $claw = Pen (Color '#77F3FA') 5
+    $g.DrawLine($claw, [System.Drawing.PointF]::new($tx, 190), [System.Drawing.PointF]::new($tx - $side * 8, 204))
+    $g.DrawLine($claw, [System.Drawing.PointF]::new($tx, 190), [System.Drawing.PointF]::new($tx + $side * 8, 204))
+    $claw.Dispose()
+}
+foreach ($bolt in @(@(51,67),@(333,67),@(51,291),@(333,291))) { Dot $bolt[0] $bolt[1] 5 '#BBD7E3' '#E7BD5C' 2 }
+Save-Canvas $c 'AssemblyCenter.png'
+
+# ============================================================================
+# 8) 全息共思阵列 (512×384, 4×3): 深蓝曲面控制台 + 青蓝全息脑网 + 金色轮轨底座
+# ============================================================================
+$c = New-Canvas 512 384
+$g = $c.Graphics
+$shadow = [System.Drawing.SolidBrush]::new((Color '#02050A' 135))
+$g.FillEllipse($shadow, 30, 311, 452, 53); $shadow.Dispose()
+$desk = RoundPath 18 32 476 300 36
+$g.FillPath((Gradient ([System.Drawing.RectangleF]::new(18,32,476,300)) '#284E78' '#080E1E' 80), $desk)
+$g.DrawPath((Pen (Color '#E5B95B') 10), $desk)
+$screen = RoundPath 39 52 434 209 25
+$g.FillPath((Gradient ([System.Drawing.RectangleF]::new(39,52,434,209)) '#124966' '#071124' 75), $screen)
+$g.DrawPath((Pen (Color '#66F2FB') 4), $screen)
+foreach ($y in @(83,111,139,167,195,223)) { Ring 65 $y 115 31 '#1C91AD' 2 150; Ring 332 $y 115 31 '#1C91AD' 2 150 }
+foreach ($link in @(@(@(103,210),@(162,119)),@(@(162,119),@(225,162)),@(@(225,162),@(267,88)),@(@(267,88),@(310,155)),@(@(310,155),@(371,103)),@(@(371,103),@(422,203)),@(@(225,162),@(241,229)),@(@(310,155),@(302,230)),@(@(162,119),@(103,88)),@(@(267,88),@(371,103)))) { Glow-Line ([System.Drawing.PointF]::new($link[0][0],$link[0][1])) ([System.Drawing.PointF]::new($link[1][0],$link[1][1])) '#42DDF1' 2.4 }
+foreach ($node in @(@(103,210),@(162,119),@(225,162),@(267,88),@(310,155),@(371,103),@(422,203),@(241,229),@(302,230),@(103,88))) { Dot $node[0] $node[1] 9 '#9CF7FF' '#FFE7A0' 2 }
+$halo = Gradient ([System.Drawing.RectangleF]::new(220,123,82,82)) '#B0FAFF' '#1887C2' 45
+$g.FillEllipse($halo,220,123,82,82); $halo.Dispose()
+Ring 225 128 72 72 '#FFF1B5' 4
+Dot 261 164 17 '#0D304F' '#FFFFFF' 3
+$rail = RoundPath 64 287 384 23 9
+$g.FillPath((Gradient ([System.Drawing.RectangleF]::new(64,287,384,23)) '#58E1EE' '#0C607A' 0), $rail)
+foreach ($x in @(91,136,184,232,280,328,376,424)) { Dot $x 298 4 '#FFE9A0' }
+for ($i = 0; $i -lt 10; $i++) { Dot (55+44*$i) 49 3 '#F7CF73' }
+Save-Canvas $c 'HoloThinktank.png'
+
+# ============================================================================
+# 9) 磁浮轮轨原创地块贴图 (256×256，可无缝四方连续): 深蓝底座 + 双侧金轨 + 青蓝浮光
+# ============================================================================
+$terrainTextureRoot = Join-Path $root 'Textures\Terrain\WheelchairEra'
+New-Item -ItemType Directory -Force -Path $terrainTextureRoot | Out-Null
+$c = New-Canvas 256 256
+$g = $c.Graphics
+$baseRect = [System.Drawing.RectangleF]::new(0,0,256,256)
+$base = Gradient $baseRect '#12243A' '#0A1223' 90
+$g.FillRectangle($base,$baseRect); $base.Dispose()
+for ($i = 0; $i -lt 8; $i++) {
+    $x = $i * 32
+    $p = Pen (Color '#213755' 210) 2
+    $g.DrawLine($p,[System.Drawing.PointF]::new($x,0),[System.Drawing.PointF]::new($x,256)); $p.Dispose()
+}
+foreach ($y in @(34,224)) {
+    $rail = Pen (Color '#D6A94B' 9)
+    $g.DrawLine($rail,[System.Drawing.PointF]::new(0,$y),[System.Drawing.PointF]::new(256,$y)); $rail.Dispose()
+    $shine = Pen (Color '#FFF0BC' 2)
+    $g.DrawLine($shine,[System.Drawing.PointF]::new(0,$y-4),[System.Drawing.PointF]::new(256,$y-4)); $shine.Dispose()
+}
+foreach ($y in @(61,198)) {
+    $glow = Pen (Color '#53E6F3' 8)
+    $g.DrawLine($glow,[System.Drawing.PointF]::new(0,$y),[System.Drawing.PointF]::new(256,$y)); $glow.Dispose()
+    $core = Pen (Color '#D7FDFF' 2)
+    $g.DrawLine($core,[System.Drawing.PointF]::new(0,$y),[System.Drawing.PointF]::new(256,$y)); $core.Dispose()
+}
+for ($i = 0; $i -lt 4; $i++) {
+    $x = 24 + $i * 64
+    $arrow = Pen (Color '#F1C465' 5)
+    $g.DrawLine($arrow,[System.Drawing.PointF]::new($x,116),[System.Drawing.PointF]::new($x+19,129))
+    $g.DrawLine($arrow,[System.Drawing.PointF]::new($x+19,129),[System.Drawing.PointF]::new($x,142)); $arrow.Dispose()
+    $glowLine = Pen (Color '#25B8CF' 3)
+    $g.DrawLine($glowLine,[System.Drawing.PointF]::new($x+34,122),[System.Drawing.PointF]::new($x+34,136)); $glowLine.Dispose()
+}
+$c.Graphics.Dispose()
+$c.Bitmap.Save((Join-Path $terrainTextureRoot 'MaglevRoad.png'),[System.Drawing.Imaging.ImageFormat]::Png)
+$c.Bitmap.Dispose()
+Write-Host '已生成原创地块贴图: Terrain/WheelchairEra/MaglevRoad.png'
+
 # 模组列表/启用界面使用同一原创八边轮厂作为扩展 ModIcon，不借其他模组或原版图标。
 $aboutDir = Join-Path $root 'About'
 if (-not (Test-Path -LiteralPath $aboutDir)) { New-Item -ItemType Directory -Path $aboutDir | Out-Null }
 Copy-Item -LiteralPath (Join-Path $textureRoot 'AutoWorkshop.png') -Destination (Join-Path $aboutDir 'ModIcon.png') -Force
 
-Write-Host '原创基建建筑美术生成完毕（4张透明PNG + About/ModIcon.png，无原版图片复制）。'
+Write-Host '原创基建建筑美术生成完毕（8张透明PNG + 1张原地块PNG + About/ModIcon.png，无原版图片复制）。'

@@ -3,7 +3,7 @@
   <!-- 核心拥有全部配方；基建模块只给自働工坊追加 recipeUsers，不复制/不修改数值。 -->
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/RecipeDef[starts-with(defName,"Make_WheelchairEra_")]/recipeUsers</xpath>
-    <value><li>WheelchairEra_Building_AutoWorkshop</li></value>
+    <value><li>WheelchairEra_Building_AutoWorkshop</li><li>WheelchairEra_Building_AssemblyCenter</li></value>
   </Operation>
   <!--
     关键：recipeUsers 只让配方出现在账单菜单里；殖民者真正接单还要让
@@ -12,6 +12,6 @@
   -->
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/WorkGiverDef[defName="DoBillsUseCraftingSpot"]/fixedBillGiverDefs</xpath>
-    <value><li>WheelchairEra_Building_AutoWorkshop</li></value>
+    <value><li>WheelchairEra_Building_AutoWorkshop</li><li>WheelchairEra_Building_AssemblyCenter</li></value>
   </Operation>
 </Patch>

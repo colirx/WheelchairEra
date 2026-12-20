@@ -44,4 +44,40 @@
     <tab>WheelchairEraInfrastructure</tab>
     <researchViewX>3.00</researchViewX><researchViewY>3.00</researchViewY>
   </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>WheelchairEra_InfrastructurePowerII</defName>
+    <label>轮转能源·第二圈</label>
+    <description>光帆只够白天挥霍；把第一圈轮毂重铸成不靠天气的恒光轮核，再给飞轮装上超导轴承。\n\n解锁：轮椅恒光轮核（恒定输出3200 W，不需要燃料、阳光或地热泉）与轮椅超导飞轮矩阵（容量10000、充电效率100%、雨中不短路）。前置：轮转能源·第一圈。</description>
+    <baseCost>90</baseCost><techLevel>Spacer</techLevel>
+    <prerequisites><li>WheelchairEra_InfrastructurePower</li></prerequisites>
+    <tab>WheelchairEraInfrastructure</tab>
+    <researchViewX>5.00</researchViewX><researchViewY>1.00</researchViewY>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>WheelchairEra_InfrastructureWorkshopII</defName>
+    <label>自働工学·总装</label>
+    <description>把袖珍车间扩成一座亮着冷光的双臂总装线，让轮椅从一堆零件开始就有自己的出厂仪式。\n\n解锁：轮椅自働总装中心。3×3的原生清单工作台，支持核心全部配方、做到目标和维持模式，工作速度系数1.85；需要600 W供电。前置：自働工学·车间。</description>
+    <baseCost>90</baseCost><techLevel>Spacer</techLevel>
+    <prerequisites><li>WheelchairEra_InfrastructureWorkshop</li></prerequisites>
+    <tab>WheelchairEraInfrastructure</tab>
+    <researchViewX>3.00</researchViewX><researchViewY>0.00</researchViewY>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>WheelchairEra_InfrastructureThinkTankII</defName>
+    <label>研究基建·群智</label>
+    <description>让整座殖民地的灵感一起坐上轮椅，围着同一张全息沙盘讨论下一条科技。\n\n解锁：全息共思阵列。4×3的专属研究台，研究速度系数5.0，需800 W持续供电。前置：研究基建·战略室。</description>
+    <baseCost>100</baseCost><techLevel>Spacer</techLevel>
+    <prerequisites><li>WheelchairEra_InfrastructureThinkTank</li></prerequisites>
+    <tab>WheelchairEraInfrastructure</tab>
+    <researchViewX>5.00</researchViewX><researchViewY>2.00</researchViewY>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>WheelchairEra_InfrastructureWheelRoadII</defName>
+    <label>轮轨基建·磁浮圈</label>
+    <description>给轮轨垫上一道几乎不摩擦的冷光磁浮层。它把第一圈铺过的路，变成真正属于轮椅的高速干线。\n\n解锁：磁浮轮轨。每格2钢铁，移动速度×1.80，清洁时间×0.55。前置：轮轨基建·快车道。</description>
+    <baseCost>80</baseCost><techLevel>Spacer</techLevel>
+    <prerequisites><li>WheelchairEra_InfrastructureWheelRoad</li></prerequisites>
+    <tab>WheelchairEraInfrastructure</tab>
+    <researchViewX>5.00</researchViewX><researchViewY>3.00</researchViewY>
+  </ResearchProjectDef>
 </Defs>

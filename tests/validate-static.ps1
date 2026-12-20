@@ -151,7 +151,7 @@ $coreProjects = @($allNodes | Where-Object { $_.Module -eq 'core' -and $_.Type -
 $infraProjects = @($allNodes | Where-Object { $_.Module -eq 'infrastructure' -and $_.Type -eq 'ResearchProjectDef' })
 $recipes = @($allNodes | Where-Object { $_.Type -eq 'RecipeDef' })
 if ($coreProjects.Count -ne 6) { Fail "核心研究应为6个，实际 $($coreProjects.Count)" }
-if ($infraProjects.Count -ne 4) { Fail "基建研究应为4个，实际 $($infraProjects.Count)" }
+if ($infraProjects.Count -ne 8) { Fail "基建研究应为8个，实际 $($infraProjects.Count)" }
 if ($recipes.Count -ne 18) { Fail "总配方应为18条（12条基础/轮椅/补给 + 6条义体打印），实际 $($recipes.Count)" }
 $expectedBionics = [ordered]@{
     'Make_WheelchairEra_BionicArm' = 'BionicArm'; 'Make_WheelchairEra_BionicLeg' = 'BionicLeg'
@@ -177,7 +177,7 @@ if ((Get-Text $t3Recipe 'researchPrerequisite') -ne 'WheelchairEra_Ascension') {
 foreach ($chair in @('WheelchairEra_ChairMk0', 'WheelchairEra_ChairMk1', 'WheelchairEra_ChairMk2', 'WheelchairEra_CelestialThrone')) {
     if (-not $index.ContainsKey($chair)) { Fail "缺少轮椅装备 $chair" }
 }
-foreach ($needed in @('WheelchairEra_Building_AutoWorkshop', 'WheelchairEra_Building_PhotonSail', 'WheelchairEra_Building_FlywheelBattery', 'WheelchairEra_Building_ThinkTank', 'WheelchairEra_Terrain_WheelRoad')) {
+foreach ($needed in @('WheelchairEra_Building_AutoWorkshop', 'WheelchairEra_Building_PhotonSail', 'WheelchairEra_Building_FlywheelBattery', 'WheelchairEra_Building_ThinkTank', 'WheelchairEra_Terrain_WheelRoad', 'WheelchairEra_Building_HeliosCore', 'WheelchairEra_Building_SuperFlywheel', 'WheelchairEra_Building_AssemblyCenter', 'WheelchairEra_Building_HoloThinktank', 'WheelchairEra_Terrain_MaglevRoad')) {
     if (-not $index.ContainsKey($needed)) { Fail "缺少基建内容 $needed" }
 }
 $patchDir = Join-Path $infraRoot 'Patches'
@@ -186,7 +186,7 @@ if ($patchText -notmatch 'DoBillsUseCraftingSpot' -or $patchText -notmatch 'fixe
 if ($patchText -notmatch 'Make_WheelchairEra_' -or $patchText -notmatch 'recipeUsers') { Fail '基建补丁缺少配方 recipeUsers 注册' }
 
 # 基建工坊、终局等关键中文说明不应为空或残留旧错误获取方式。
-foreach ($required in @('WheelchairEra_Building_AutoWorkshop', 'WheelchairEra_Building_PhotonSail', 'WheelchairEra_Building_FlywheelBattery', 'WheelchairEra_Building_ThinkTank', 'WheelchairEra_Terrain_WheelRoad', 'WheelchairEra_CelestialThrone')) {
+foreach ($required in @('WheelchairEra_Building_AutoWorkshop', 'WheelchairEra_Building_PhotonSail', 'WheelchairEra_Building_FlywheelBattery', 'WheelchairEra_Building_ThinkTank', 'WheelchairEra_Terrain_WheelRoad', 'WheelchairEra_Building_HeliosCore', 'WheelchairEra_Building_SuperFlywheel', 'WheelchairEra_Building_AssemblyCenter', 'WheelchairEra_Building_HoloThinktank', 'WheelchairEra_Terrain_MaglevRoad', 'WheelchairEra_CelestialThrone')) {
     $desc = Get-Text $index[$required] 'description'
     if ([string]::IsNullOrWhiteSpace($desc)) { Fail "$required 缺少中文描述" }
 }
@@ -226,10 +226,55 @@ $expectedCosts = @{
     'WheelchairEra_EngineeringII' = '80'; 'WheelchairEra_PrintingII' = '70'; 'WheelchairEra_Ascension' = '120'
     'WheelchairEra_InfrastructureWorkshop' = '40'; 'WheelchairEra_InfrastructurePower' = '50'
     'WheelchairEra_InfrastructureThinkTank' = '55'; 'WheelchairEra_InfrastructureWheelRoad' = '40'
+    'WheelchairEra_InfrastructurePowerII' = '90'; 'WheelchairEra_InfrastructureWorkshopII' = '90'
+    'WheelchairEra_InfrastructureThinkTankII' = '100'; 'WheelchairEra_InfrastructureWheelRoadII' = '80'
 }
 foreach ($researchName in $expectedCosts.Keys) {
     $actualCost = Get-Text $index[$researchName] 'baseCost'
     if ($actualCost -ne $expectedCosts[$researchName]) { Fail "$researchName 研究费用应为 $($expectedCosts[$researchName])，实际为 $actualCost" }
+}
+
+# 能源二段：恒光轮核使用无燃料/无日照的通用CompPowerPlant；超导矩阵数值与贴图不得静默回退。
+$helios = $index['WheelchairEra_Building_HeliosCore']
+$superFlywheel = $index['WheelchairEra_Building_SuperFlywheel']
+if ((Get-Text $helios 'comps/li[@Class="CompProperties_Power"]/compClass') -ne 'CompPowerPlant' -or (Get-Text $helios 'comps/li[@Class="CompProperties_Power"]/basePowerConsumption') -ne '-3200') { Fail '恒光轮核必须是恒定3200W的通用CompPowerPlant' }
+if ((Get-Text $helios 'researchPrerequisites/li') -ne 'WheelchairEra_InfrastructurePowerII') { Fail '恒光轮核未设轮转能源·第二圈门槛' }
+if ((Get-Text $index['WheelchairEra_InfrastructurePowerII'] 'prerequisites/li') -ne 'WheelchairEra_InfrastructurePower') { Fail '轮转能源·第二圈必须接在第一圈之后' }
+foreach ($pair in @(@('storedEnergyMax','10000'), @('efficiency','1.0'))) {
+    $actual = Get-Text $superFlywheel "comps/li[@Class=`"CompProperties_Battery`"]/$($pair[0])"
+    if ($actual -ne $pair[1]) { Fail "超导飞轮矩阵 $($pair[0]) 应为 $($pair[1])，实际为 $actual" }
+}
+if ((Get-Text $superFlywheel 'comps/li[@Class="CompProperties_Battery"]/shortCircuitInRain') -ne 'false') { Fail '超导飞轮矩阵不应雨中短路' }
+if ((Get-Text $superFlywheel 'researchPrerequisites/li') -ne 'WheelchairEra_InfrastructurePowerII') { Fail '超导飞轮矩阵未设轮转能源·第二圈门槛' }
+foreach ($art in @('HeliosCore.png','SuperFlywheel.png')) {
+    $artPath = Join-Path $infraRoot "Textures\Things\Building\WheelchairEra\$art"
+    if (-not (Test-Path -LiteralPath $artPath -PathType Leaf) -or (Get-Item -LiteralPath $artPath).Length -lt 10000) { Fail "缺少原创能源二段贴图 $art" }
+}
+
+# 自働总装中心：原生清单台、真实耗电工作速度1.85与全部配方注册，不能退化成只有外观的建筑。
+$assembly = $index['WheelchairEra_Building_AssemblyCenter']
+if ((Get-Text $assembly 'thingClass') -ne 'Building_WorkTable' -or (Get-Text $assembly 'inspectorTabs/li') -ne 'ITab_Bills') { Fail '总装中心必须是带原生Bills清单的Building_WorkTable' }
+if ((Get-Text $assembly 'statBases/WorkTableWorkSpeedFactor') -ne '1.85') { Fail '总装中心工作速度系数必须为1.85' }
+if ((Get-Text $assembly 'comps/li[@Class="CompProperties_Power"]/basePowerConsumption') -ne '600') { Fail '总装中心必须真实消耗600W，不能只写文案' }
+if ((Get-Text $assembly 'comps/li[@Class="CompProperties_Power"]/compClass') -ne 'CompPowerTrader') { Fail '总装中心耗电组件必须显式指定CompPowerTrader，否则会实例化抽象ThingComp报错' }
+if (-not $assembly.SelectSingleNode('comps/li[@Class="CompProperties_Flickable"]') -or -not $assembly.SelectSingleNode('comps/li[@Class="CompProperties_ReportWorkSpeed"]')) { Fail '总装中心缺少开关或工作速度反馈组件' }
+if ((Get-Text $assembly 'researchPrerequisites/li') -ne 'WheelchairEra_InfrastructureWorkshopII' -or (Get-Text $index['WheelchairEra_InfrastructureWorkshopII'] 'prerequisites/li') -ne 'WheelchairEra_InfrastructureWorkshop') { Fail '自働工学·总装的前置链不完整' }
+if (([regex]::Matches($patchText,'WheelchairEra_Building_AssemblyCenter').Count -lt 2)) { Fail '总装中心必须同时注册到recipeUsers与DoBillsUseCraftingSpot的fixedBillGiverDefs' }
+$assemblyArt = Join-Path $infraRoot 'Textures\Things\Building\WheelchairEra\AssemblyCenter.png'
+if (-not (Test-Path -LiteralPath $assemblyArt -PathType Leaf) -or (Get-Item -LiteralPath $assemblyArt).Length -lt 10000) { Fail '缺少自働总装中心原创贴图' }
+
+# 群智全息阵列与磁浮轮轨：真正的耗电研究台和高移速地板，不缺原版研究/建筑任务组件。
+$holo = $index['WheelchairEra_Building_HoloThinktank']
+if ((Get-Text $holo 'thingClass') -ne 'Building_ResearchBench' -or (Get-Text $holo 'statBases/ResearchSpeedFactor') -ne '5.0') { Fail '全息共思阵列必须是研究速度系数5.0的Building_ResearchBench' }
+if ((Get-Text $holo 'comps/li[@Class="CompProperties_Power"]/compClass') -ne 'CompPowerTrader' -or (Get-Text $holo 'comps/li[@Class="CompProperties_Power"]/basePowerConsumption') -ne '800') { Fail '全息共思阵列必须显式CompPowerTrader并耗电800W' }
+if (-not $holo.SelectSingleNode('comps/li[@Class="CompProperties_Flickable"]') -or (Get-Text $holo 'researchPrerequisites/li') -ne 'WheelchairEra_InfrastructureThinkTankII') { Fail '全息共思阵列缺少开关或群智前置' }
+if ((Get-Text $index['WheelchairEra_InfrastructureThinkTankII'] 'prerequisites/li') -ne 'WheelchairEra_InfrastructureThinkTank') { Fail '研究基建·群智必须前置战略室' }
+$maglev = $index['WheelchairEra_Terrain_MaglevRoad']
+if ((Get-Text $maglev 'statBases/MoveSpeed') -ne '1.80' -or (Get-Text $maglev 'statBases/CleaningTimeFactor') -ne '0.55' -or (Get-Text $maglev 'costList/Steel') -ne '2') { Fail '磁浮轮轨必须保持移速1.80/清洁0.55/每格2钢铁' }
+if ((Get-Text $maglev 'researchPrerequisites/li') -ne 'WheelchairEra_InfrastructureWheelRoadII' -or (Get-Text $index['WheelchairEra_InfrastructureWheelRoadII'] 'prerequisites/li') -ne 'WheelchairEra_InfrastructureWheelRoad') { Fail '轮轨基建·磁浮圈前置链不完整' }
+foreach ($art in @('Things\Building\WheelchairEra\HoloThinktank.png','Terrain\WheelchairEra\MaglevRoad.png')) {
+    $ap = Join-Path $infraRoot "Textures\$art"
+    if (-not (Test-Path -LiteralPath $ap -PathType Leaf) -or (Get-Item -LiteralPath $ap).Length -lt 2500) { Fail "缺少原创贴图 $art" }
 }
 
 # --- 汇总 -------------------------------------------------------------------
@@ -241,7 +286,7 @@ if ($failures.Count -gt 0) {
 
 Write-Host "静态校验通过 · Wheelchair Era $version" -ForegroundColor Green
 Write-Host "核心: $($coreProjects.Count) 研究项目 / $(@($allNodes | Where-Object { $_.Module -eq 'core' -and $_.Type -eq 'RecipeDef' }).Count) 配方 / $($index.Values | Where-Object { $_.SelectSingleNode('equippedStatOffsets') -and $_.ParentNode.OwnerDocument.DocumentElement.Name -eq 'Defs' } | Measure-Object | Select-Object -ExpandProperty Count) 含加成装备候选"
-Write-Host "基建: $($infraProjects.Count) 研究项目 / 5 个新建筑与地面 / 2 条补丁注册"
+Write-Host "基建: $($infraProjects.Count) 研究项目 / 10 个新建筑与地面 / 2 条补丁注册"
 Write-Host "元数据版本一致: $version；纯 XML、无 DLL；关键交叉引用通过。"
-Write-Host "平衡参数契约: 创世光矛远程/弹丸/音效/近战与10项研究费用与发布口径一致。"
+Write-Host "平衡参数契约: 创世光矛远程/弹丸/音效/近战、14项研究费用、恒光3200W/超导10000/100%/总装600W1.85×/全息800W5.0×/磁浮1.80×与发布口径一致。"
 exit 0

@@ -251,6 +251,252 @@
       <li>WheelchairEra_InfrastructureThinkTank</li>
     </researchPrerequisites>
   </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>WheelchairEra_Building_HeliosCore</defName>
+    <label>轮椅恒光轮核</label>
+    <description>把光帆白天的余辉封进一圈永不落日的轮椅轮毂里。它不挑地形、不需要燃料，也不问今天是不是阴天。\n\n恒定输出3200 W，不依赖阳光、燃料或地热泉；由「轮转能源·第二圈」解锁。仍需接入殖民者电网，可被照明断路开关控制，并可能随机损坏待维修。</description>
+    <thingClass>Building</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Things/Building/WheelchairEra/HeliosCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(2.8,0.65,2.6)</volume>
+        <offset>(0,0,0)</offset>
+      </shadowData>
+      <damageData>
+        <rect>(0.2,0.3,2.6,2.4)</rect>
+      </damageData>
+    </graphicData>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <statBases>
+      <MaxHitPoints>550</MaxHitPoints>
+      <WorkToBuild>1800</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <tickerType>Normal</tickerType>
+    <size>(3,3)</size>
+    <building><destroySound>BuildingDestroyed_Metal_Big</destroySound></building>
+    <costList>
+      <Steel>120</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerPlant</compClass>
+        <basePowerConsumption>-3200</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Stunnable">
+        <useLargeEMPEffecter>true</useLargeEMPEffecter>
+        <empChancePerTick>0.03</empChancePerTick>
+        <affectedDamageDefs><li>EMP</li></affectedDamageDefs>
+      </li>
+    </comps>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>Power</designationCategory>
+    <uiOrder>2110</uiOrder>
+    <constructEffect>ConstructMetal</constructEffect>
+    <researchPrerequisites><li>WheelchairEra_InfrastructurePowerII</li></researchPrerequisites>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <techLevel>Spacer</techLevel>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>WheelchairEra_Building_SuperFlywheel</defName>
+    <label>轮椅超导飞轮矩阵</label>
+    <description>比第一圈那只更大、更沉、更不讲理。超导轴承几乎不浪费一滴充进来的电，淋雨也不会短路开花。\n\n容量10000、充电效率100%、雨中不短路；由「轮转能源·第二圈」解锁。占地2×3，需接入殖民者电网，并可能随机损坏待维修。</description>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <thingClass>Building_Battery</thingClass>
+    <graphicData>
+      <texPath>Things/Building/WheelchairEra/SuperFlywheel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,3)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>true</castEdgeShadows>
+    <fillPercent>0.45</fillPercent>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsPower</li></thingCategories>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <WorkToBuild>1600</WorkToBuild>
+      <Mass>35</Mass>
+      <Flammability>0</Flammability>
+      <Beauty>-12</Beauty>
+    </statBases>
+    <size>(2,3)</size>
+    <building><destroySound>BuildingDestroyed_Metal_Medium</destroySound></building>
+    <costList>
+      <Steel>140</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Battery">
+        <storedEnergyMax>10000</storedEnergyMax>
+        <efficiency>1.0</efficiency>
+        <shortCircuitInRain>false</shortCircuitInRain>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Stunnable">
+        <useLargeEMPEffecter>true</useLargeEMPEffecter>
+        <affectedDamageDefs><li>EMP</li></affectedDamageDefs>
+      </li>
+    </comps>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>Power</designationCategory>
+    <uiOrder>2025</uiOrder>
+    <staticSunShadowHeight>0.2</staticSunShadowHeight>
+    <constructEffect>ConstructMetal</constructEffect>
+    <canOverlapZones>false</canOverlapZones>
+    <researchPrerequisites><li>WheelchairEra_InfrastructurePowerII</li></researchPrerequisites>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <techLevel>Spacer</techLevel>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>WheelchairEra_Building_AssemblyCenter</defName>
+    <label>轮椅自働总装中心</label>
+    <description>三只机械臂不争谁先拧螺丝，它们只争谁先把你的下一张轮椅推下线。\n\n3×3 原生清单工作台，可使用核心全部18条配方并支持做到目标/维持模式；工作速度系数1.85，需持续供电600 W。由「自働工学·总装」解锁。</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData>
+      <texPath>Things/Building/WheelchairEra/AssemblyCenter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <WorkTableWorkSpeedFactor>1.85</WorkTableWorkSpeedFactor>
+      <Flammability>0</Flammability>
+    </statBases>
+    <scatterableOnMapGen>false</scatterableOnMapGen>
+    <size>(3,3)</size>
+    <designationCategory>Production</designationCategory>
+    <uiOrder>2002</uiOrder>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.45</fillPercent>
+    <hasInteractionCell>True</hasInteractionCell>
+    <interactionCellOffset>(0,0,-2)</interactionCellOffset>
+    <surfaceType>Item</surfaceType>
+    <recipes><li>SmashCorpseMechanoid</li></recipes>
+    <inspectorTabs><li>ITab_Bills</li></inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <sowTag>SupportPlantsOnly</sowTag>
+      <workTableRoomRole>Workshop</workTableRoomRole>
+      <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+      <canPlaceOverImpassablePlant>false</canPlaceOverImpassablePlant>
+      <ai_chillDestination>false</ai_chillDestination>
+      <wakeDormantPawnsOnConstruction>false</wakeDormantPawnsOnConstruction>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+      <buildingTags><li>Production</li></buildingTags>
+      <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
+    </building>
+    <comps>
+      <li Class="CompProperties_AffectedByFacilities"><linkableFacilities><li>ToolCabinet</li></linkableFacilities></li>
+      <li Class="CompProperties_ReportWorkSpeed"><workSpeedStat>WorkTableWorkSpeedFactor</workSpeedStat></li>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>600</basePowerConsumption><transmitsPower>false</transmitsPower></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+      <li>PlaceWorker_ReportWorkSpeedPenalties</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <costList>
+      <Steel>180</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <researchPrerequisites><li>WheelchairEra_InfrastructureWorkshopII</li></researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <techLevel>Spacer</techLevel>
+  </ThingDef>
+  <ThingDef ParentName="BenchBase">
+    <defName>WheelchairEra_Building_HoloThinktank</defName>
+    <label>全息共思阵列</label>
+    <description>一整面会呼吸的青蓝全息海，把每个人的问题投到同一个光场里。独行也能想得很快，一起看它时更像全殖民地都在帮你出主意。\n\n4×3专属研究台，研究速度系数5.0，工作时持续耗电800 W；需供电并保持开启，仍可能损坏待修。由「研究基建·群智」解锁。</description>
+    <thingClass>Building_ResearchBench</thingClass>
+    <size>(4,3)</size>
+    <stuffCategories><li>Metallic</li><li>Woody</li><li>Stony</li></stuffCategories>
+    <costStuffCount>100</costStuffCount>
+    <costList><Steel>35</Steel><ComponentIndustrial>5</ComponentIndustrial><ComponentSpacer>1</ComponentSpacer></costList>
+    <graphicData>
+      <texPath>Things/Building/WheelchairEra/HoloThinktank</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(4,3)</drawSize>
+    </graphicData>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.22</staticSunShadowHeight>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <statBases>
+      <MaxHitPoints>700</MaxHitPoints>
+      <WorkToBuild>2200</WorkToBuild>
+      <Flammability>0.2</Flammability>
+      <ResearchSpeedFactor>5.0</ResearchSpeedFactor>
+    </statBases>
+    <placeWorkers><li>PlaceWorker_PreventInteractionSpotOverlap</li></placeWorkers>
+    <fillPercent>0.45</fillPercent>
+    <interactionCellOffset>(0,0,-2)</interactionCellOffset>
+    <hasInteractionCell>true</hasInteractionCell>
+    <designationCategory>Production</designationCategory>
+    <uiOrder>2601</uiOrder>
+    <surfaceType>Item</surfaceType>
+    <building>
+      <paintable>false</paintable>
+      <workTableRoomRole>Laboratory</workTableRoomRole>
+      <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+      <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
+    </building>
+    <comps Inherit="False">
+      <li Class="CompProperties_ReportWorkSpeed"><workSpeedStat>ResearchSpeedFactor</workSpeedStat></li>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>800</basePowerConsumption><transmitsPower>false</transmitsPower></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
+    <techLevel>Spacer</techLevel>
+    <researchPrerequisites><li>WheelchairEra_InfrastructureThinkTankII</li></researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+  </ThingDef>
+  <TerrainDef ParentName="FloorBase">
+    <defName>WheelchairEra_Terrain_MaglevRoad</defName>
+    <label>磁浮轮轨</label>
+    <renderPrecedence>231</renderPrecedence>
+    <description>深蓝与鎏金交错的磁浮导轨，青蓝光带像一条不会停的电流。每格2钢铁，铺得不算便宜，但轮椅滚上去几乎忘了摩擦这回事。\n\n移动速度×1.80、清洁时间×0.55；由「轮轨基建·磁浮圈」解锁。</description>
+    <texturePath>Terrain/WheelchairEra/MaglevRoad</texturePath>
+    <color>(255,255,255)</color>
+    <isPaintable>false</isPaintable>
+    <statBases>
+      <WorkToBuild>180</WorkToBuild>
+      <CleaningTimeFactor>0.55</CleaningTimeFactor>
+      <MoveSpeed>1.80</MoveSpeed>
+      <Beauty>1</Beauty>
+    </statBases>
+    <costList><Steel>2</Steel></costList>
+    <designationHotKey>Misc8</designationHotKey>
+    <researchPrerequisites><li>WheelchairEra_InfrastructureWheelRoadII</li></researchPrerequisites>
+    <uiOrder>2002</uiOrder>
+  </TerrainDef>
   <TerrainDef ParentName="FloorBase">
     <defName>WheelchairEra_Terrain_WheelRoad</defName>
     <label>轮轨高速地面</label>
