@@ -78,6 +78,8 @@ CHANGELOG.md                      版本历史
 
 需要 PowerShell 7 与 Git；构建脚本只处理当前仓库，不上传网络、不修改订阅、不触碰游戏存档。
 
+公开仓库的 GitHub Actions 工作流 `.github/workflows/validate.yml` 会在推送、拉取请求或手动触发时，在 Windows runner 上自动运行静态契约、用 `-NoInstall` 生成源码包、再做逐条目可复现校验，并把生成的 zip 与 SHA256SUMS.txt 保留为工作流产物（14天）。它不需要令牌或秘密，不安装到游戏；产物是自动验收用的源码构建，不是正式二进制 Release。
+
 ```powershell
 # 静态契约：版本/文案、纯XML、引用、关键内容、18条配方、光矛与研究费用、隐私残留等
 pwsh -NoProfile -File ./tests/validate-static.ps1

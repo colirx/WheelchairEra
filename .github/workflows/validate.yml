@@ -1,0 +1,40 @@
+name: Validate WheelchairEra
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-build:
+    name: Static contracts and source build
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Run static release contracts
+        shell: pwsh
+        run: ./tests/validate-static.ps1
+
+      - name: Build candidate without installing or touching game data
+        shell: pwsh
+        run: ./tools/build-release.ps1 -OutputDir ./dist -NoInstall
+
+      - name: Verify reproducible package contents against the build
+        shell: pwsh
+        run: ./tests/verify-release-repro.ps1 -ReleaseZip ./dist/WheelchairEra-2.0.0-rc3.zip
+
+      - name: Save source-built package and checksum as workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: WheelchairEra-2.0.0-rc3-source-build
+          path: |
+            dist/WheelchairEra-2.0.0-rc3.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
