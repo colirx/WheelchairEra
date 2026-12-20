@@ -277,6 +277,14 @@ foreach ($art in @('Things\Building\WheelchairEra\HoloThinktank.png','Terrain\Wh
     if (-not (Test-Path -LiteralPath $ap -PathType Leaf) -or (Get-Item -LiteralPath $ap).Length -lt 2500) { Fail "缺少原创贴图 $art" }
 }
 
+# 已发布的玩家说明/更新日志不得把rc3已完成内容继续写成待办；游戏内扩展About须列满八座新建筑和最后两项。
+$publicChangelogText = Get-Content -LiteralPath (Join-Path $RepoRoot 'CHANGELOG.md') -Raw -Encoding UTF8
+if ($publicChangelogText -match '后续全息共思阵列与磁浮轮轨仍待实现') { Fail 'CHANGELOG残留rc3已实现内容的旧待办口径' }
+foreach ($word in @('全息共思阵列','磁浮轮轨','恒光轮核','超导飞轮矩阵','轮椅自働总装中心')) {
+    if ($publicChangelogText -notmatch [regex]::Escape($word)) { Fail "CHANGELOG缺少rc3已实装内容 $word" }
+}
+$infraAboutText = Get-Content -LiteralPath (Join-Path $infraRoot 'About\About.xml') -Raw -Encoding UTF8
+if ($infraAboutText -notmatch '八座新建筑' -or $infraAboutText -notmatch '全息共思阵列' -or $infraAboutText -notmatch '磁浮轮轨') { Fail '扩展About未同步rc3最终八座建筑与全息/磁浮内容' }
 # --- 汇总 -------------------------------------------------------------------
 if ($failures.Count -gt 0) {
     Write-Host "静态校验失败 ($($failures.Count)):" -ForegroundColor Red
