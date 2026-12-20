@@ -277,6 +277,10 @@ foreach ($art in @('Things\Building\WheelchairEra\HoloThinktank.png','Terrain\Wh
     if (-not (Test-Path -LiteralPath $ap -PathType Leaf) -or (Get-Item -LiteralPath $ap).Length -lt 2500) { Fail "缺少原创贴图 $art" }
 }
 
+# rc3 发布说明不能再把公开源码写成“仅本地/无公开远程”，也不应声称素材只在机主私人范围使用。
+$rc3NotesText = Get-Content -LiteralPath (Join-Path $RepoRoot 'docs\RELEASE_NOTES_2.0.0-rc3.md') -Raw -Encoding UTF8
+if ($rc3NotesText -match '无公开远程|未建 GitHub 远程|机主私人使用范围') { Fail 'rc3发布说明残留旧本地无远程/私人素材口径' }
+if ($rc3NotesText -notmatch 'github\.com/colirx/WheelchairEra') { Fail 'rc3发布说明缺少公开源码仓库入口' }
 # 已发布的玩家说明/更新日志不得把rc3已完成内容继续写成待办；游戏内扩展About须列满八座新建筑和最后两项。
 $publicChangelogText = Get-Content -LiteralPath (Join-Path $RepoRoot 'CHANGELOG.md') -Raw -Encoding UTF8
 if ($publicChangelogText -match '后续全息共思阵列与磁浮轮轨仍待实现') { Fail 'CHANGELOG残留rc3已实现内容的旧待办口径' }
